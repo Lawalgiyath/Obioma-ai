@@ -9,3 +9,6 @@ npm-debug.log*
 .DS_Store
 ~$*.docx
 ObiomaAI architecture & blueprint.docx
+
+.vercel
+.env*.local

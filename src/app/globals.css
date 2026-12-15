@@ -1487,6 +1487,223 @@ a.list-row:hover {
   }
 }
 
+/* ---------- Auth pages ---------- */
+
+.auth-shell {
+  min-height: 100svh;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Master Cutter AI drawer ---------- */
+
+.ai-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--text);
+  color: #efe9de;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  transition:
+    background-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+.ai-fab:hover {
+  background: #000;
+}
+.ai-fab:active {
+  transform: scale(0.98);
+}
+.ai-fab-ctx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #efe9de;
+}
+
+.ai-drawer {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  top: 16px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  z-index: 55;
+  background: var(--app-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-float), 0 24px 60px -16px rgba(31, 27, 22, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeUp var(--mid) var(--ease) both;
+}
+.ai-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--app-bg);
+}
+.ai-head h2 {
+  font-size: 15px;
+  line-height: 20px;
+}
+.ai-head p {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.ai-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+.ai-empty {
+  display: grid;
+  gap: 16px;
+}
+.ai-prompts {
+  display: grid;
+  gap: 8px;
+}
+.ai-prompt {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line);
+  background: var(--app-bg);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+.ai-prompt:hover {
+  background: var(--app-raised);
+  border-color: var(--line-strong);
+}
+.ai-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ai-msg.user {
+  align-items: flex-end;
+}
+.ai-msg.user .ai-bubble {
+  background: var(--text);
+  color: #fff;
+  max-width: 88%;
+}
+.ai-msg.assistant .ai-bubble {
+  background: var(--app-bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.ai-bubble {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 21px;
+  white-space: pre-wrap;
+}
+.ai-alerts {
+  display: grid;
+  gap: 6px;
+}
+.ai-chalk {
+  border: 1px solid var(--kraft-line);
+  background: #f6efe0;
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+}
+.ai-chalk-head {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: #5c4626;
+  border-bottom: 1px solid var(--kraft-line);
+}
+.ai-chalk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--kraft-line);
+  font-size: 13px;
+}
+.ai-chalk-row:last-child {
+  border-bottom: 0;
+}
+.ai-chalk-lbl {
+  color: var(--text);
+  font-weight: 500;
+}
+.ai-chalk-note {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.ai-foot {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--app-surface);
+}
+
+@media (max-width: 860px) {
+  .ai-fab {
+    right: 16px;
+    bottom: 76px;
+  }
+  .ai-drawer {
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border: 0;
+  }
+  .auth-card {
+    padding: 24px;
+  }
+}
+
 /* Print: only the pattern sheet */
 @media print {
   @page {

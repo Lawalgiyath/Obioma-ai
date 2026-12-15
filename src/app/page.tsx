@@ -33,6 +33,9 @@ export default function HomePage() {
           <a href="#pricing">Pricing</a>
         </nav>
         <div className="site-nav-right">
+          <Link href="/sign-in" style={{ color: "var(--text-2)" }}>
+            Sign in
+          </Link>
           <Link href="/app" className="btn btn-dark btn-sm">
             Open workshop
           </Link>
@@ -61,7 +64,7 @@ export default function HomePage() {
                 Measurements in, cutting guide out
               </h1>
               <p className="hero-sub fade-up d2">
-                Record a client&apos;s measurements once, draft a graded bodice, sleeve and skirt on your phone or laptop, and print at 1:1 without mobile data
+                Record women&apos;s and men&apos;s measurements once, draft bodice, corset, senator or trouser blocks with chalk-on-cloth marks, track orders and balances, and work alongside Master Cutter AI
               </p>
               <div className="hero-actions fade-up d2">
                 <Link href="/app/pattern" className="btn btn-primary btn-lg">
@@ -190,20 +193,20 @@ export default function HomePage() {
                 <Scissors size={18} strokeWidth={1.5} />
                 <span className="status live">Live offline</span>
               </div>
-              <h3>Digital pattern making and grading</h3>
+              <h3>Pattern drafting and freehand chalk guide</h3>
               <p>
-                Parametric bodice, sleeve and skirt generator with custom seam allowances, automatic yardage nesting on folded cloth, 1:1 tiled printing and SVG export.
+                Women&apos;s bodice, princess-seam corset, sleeve and six-pieces skirt plus men&apos;s senator top and fitted trouser blocks — with folded-fabric auto-nesting, 1:1 tiled printing and chalk-on-cloth cutting divisions.
               </p>
             </div>
 
             <div className="module wide">
               <div className="module-top">
                 <PenTool size={18} strokeWidth={1.5} />
-                <span className="status live">Live offline</span>
+                <span className="status live">Live with cloud sync</span>
               </div>
-              <h3>2D sketching and client book</h3>
+              <h3>Master Cutter AI, orders and client book</h3>
               <p>
-                Symmetry sketchpad over a bodice croquis for necklines and yokes, paired with an offline measurement book built around Nigerian tailoring terms.
+                Context-aware tailoring assistant that sees your active client and pattern to spot fit traps, parse raw WhatsApp measurements, log orders with deposits and balances, and draft client receipts.
               </p>
             </div>
 

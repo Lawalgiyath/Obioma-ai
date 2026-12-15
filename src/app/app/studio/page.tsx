@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Box, ImageMinus, Shirt, Upload } from "lucide-react";
+import { setLiveContext } from "@/lib/ai-context";
 import { useClients, usePrefs } from "@/lib/store";
 import { smooth, mirror } from "@/lib/spline";
 import { SAMPLE_MEASUREMENTS, fmt, type Measurements } from "@/lib/types";
@@ -251,6 +252,15 @@ export default function StudioPage() {
 
   const client = clients.find((c) => c.client_id === clientId);
   const m = client?.measurements ?? SAMPLE_MEASUREMENTS;
+
+  useEffect(() => {
+    setLiveContext({
+      page: "studio",
+      activeClient: client ?? null,
+      profileType: client?.profile_type ?? "female",
+      pattern: null,
+    });
+  }, [client]);
 
   const onPhotoPick = (file?: File) => {
     if (!file) return;

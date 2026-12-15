@@ -1,7 +1,7 @@
 /* Obioma service worker: offline shell for the workshop app.
    Pages: network first, fall back to cache. Static assets: cache first. */
-const VERSION = "obioma-v1";
-const SHELL = ["/", "/app", "/app/clients", "/app/client", "/app/pattern", "/app/studio", "/app/settings", "/icon.svg"];
+const VERSION = "obioma-v2";
+const SHELL = ["/", "/app", "/app/clients", "/app/client", "/app/orders", "/app/pattern", "/app/studio", "/app/settings", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,6 +26,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
 
   const isAsset = url.pathname.startsWith("/_next/static/") || /\.(?:svg|png|jpg|webp|avif|woff2|ico)$/.test(url.pathname);
 
