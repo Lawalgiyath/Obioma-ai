@@ -127,10 +127,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           ) : (
             <>
               <span className={online ? "net" : "net off"}>{online ? "Local only" : "Offline, saving locally"}</span>
-              <Link href="/sign-in" className="btn btn-secondary btn-sm" style={{ width: "100%" }}>
+              <a href="/sign-in" className="btn btn-secondary btn-sm" style={{ width: "100%" }}>
                 <LogIn size={14} strokeWidth={1.5} />
                 Sign in to sync
-              </Link>
+              </a>
             </>
           )}
         </div>

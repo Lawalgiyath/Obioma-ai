@@ -2,41 +2,70 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Brand } from "@/components/Brand";
-import { authClient } from "@/lib/auth-client";
 
 export default function SignInPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!email.trim() || !password) {
+    setStatus(null);
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password) {
       setError("Enter your email and password");
       return;
     }
     setBusy(true);
+    setStatus("Signing in…");
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20_000);
+
     try {
-      const res = await authClient.signIn.email({
-        email: email.trim(),
-        password,
-        callbackURL: "/app",
+      const res = await fetch("/api/auth/sign-in/email", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          email: cleanEmail,
+          password,
+          callbackURL: "/app",
+        }),
       });
-      if (res.error) {
-        setError(res.error.message || "Email or password did not match");
+      clearTimeout(timer);
+
+      let data: { message?: string } | null = null;
+      try {
+        data = (await res.json()) as { message?: string };
+      } catch {
+        data = null;
+      }
+
+      if (!res.ok) {
+        setStatus(null);
+        setError(data?.message || "Email or password did not match");
         setBusy(false);
         return;
       }
-      router.push("/app");
-      router.refresh();
-    } catch {
-      setError("Could not sign in right now. Check your connection and try again.");
+
+      setStatus("Signed in. Opening your workshop…");
+      window.location.assign("/app");
+    } catch (err) {
+      clearTimeout(timer);
+      setStatus(null);
+      const isTimeout = err instanceof DOMException && err.name === "AbortError";
+      setError(
+        isTimeout
+          ? "The server took too long to respond. Please try again."
+          : "Could not reach the server. Check your internet connection and try again.",
+      );
       setBusy(false);
     }
   };
@@ -64,12 +93,14 @@ export default function SignInPage() {
             <label htmlFor="email">Email</label>
             <input
               id="email"
+              name="email"
               type="email"
               className="input"
               autoComplete="email"
               placeholder="you@workshop.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -77,17 +108,25 @@ export default function SignInPage() {
             <label htmlFor="password">Password</label>
             <input
               id="password"
+              name="password"
               type="password"
               className="input"
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
           {error && (
-            <div className="notice" role="alert" style={{ background: "rgba(220,38,38,0.07)", color: "var(--negative)" }}>
+            <div className="notice" role="alert" style={{ background: "rgba(220,38,38,0.08)", color: "var(--negative)" }}>
               {error}
+            </div>
+          )}
+
+          {status && !error && (
+            <div className="notice info" role="status">
+              {status}
             </div>
           )}
 

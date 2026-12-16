@@ -125,14 +125,14 @@ export default function SettingsPage() {
                   Sign in or create a free workshop account so your clients, orders and Master Cutter history sync safely across your phone and workshop laptop.
                 </p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <Link href="/sign-up" className="btn btn-primary btn-sm">
+                  <a href="/sign-up" className="btn btn-primary btn-sm">
                     <Cloud size={14} strokeWidth={1.5} />
                     Create workshop account
-                  </Link>
-                  <Link href="/sign-in" className="btn btn-secondary btn-sm">
+                  </a>
+                  <a href="/sign-in" className="btn btn-secondary btn-sm">
                     <LogIn size={14} strokeWidth={1.5} />
                     Sign in
-                  </Link>
+                  </a>
                 </div>
               </>
             )}
